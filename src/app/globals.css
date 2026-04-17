@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
+@theme {
+  --color-mali-green: #00A651;
+  --color-mali-gold: #FCD116;
+  --color-mali-red: #CE1126;
+  --color-mali-sienna: #C86A3A;
+  --color-mali-black: #0A0A0A;
+  --color-mali-white: #FFFFFF;
+
+  --font-montserrat: var(--font-montserrat);
+  --font-inter: var(--font-inter);
+  --font-bebas: var(--font-bebas);
+
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0A0A0A;
+  --foreground: #FFFFFF;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom utility for glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.text-gradient-gold-red {
+  background: linear-gradient(45deg, #FCD116, #CE1126);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-mali {
+  background: linear-gradient(135deg, #00A651 0%, #0A0A0A 100%);
 }
